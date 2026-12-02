@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiTrans Express | Viajes</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="module-viajes">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">LT</span>
+      <span>LogiTrans Express</span>
+      <nav class="topnav" aria-label="Navegación principal">
+        <a href="dashboard.html">Panel</a>
+        <a href="conductores.html">Conductores</a>
+        <a href="vehiculos.html">Vehículos</a>
+        <a href="rutas.html">Rutas</a>
+        <a href="programacion.html">Programación</a>
+        <a href="viajes.html" class="active">Viajes</a>
+      </nav>
+    </div>
+    <div class="topbar-user">
+      <span id="userName">—</span>
+      <button id="logoutBtn" type="button" class="btn-ghost">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Viajes programados</h1>
+        <p class="muted">Estados, novedades y seguimiento operativo de cada salida.</p>
+      </div>
+      <div class="filter-actions">
+        <a class="btn-small btn-primary" href="programacion.html">+ Nueva programación</a>
+      </div>
+    </div>
+
+    <p id="pageMessage" class="message" role="status" aria-live="polite"></p>
+
+    <section class="card" aria-labelledby="filtrosTitulo">
+      <h2 id="filtrosTitulo">Buscar viajes</h2>
+      <form id="filtrosForm" class="filter-bar" novalidate>
+        <div>
+          <label for="filtroConductor">Conductor ID</label>
+          <input id="filtroConductor" name="conductor_id" type="number" min="1" placeholder="Ej. 1" />
+        </div>
+        <div>
+          <label for="filtroVehiculo">Vehículo ID</label>
+          <input id="filtroVehiculo" name="vehiculo_id" type="number" min="1" placeholder="Ej. 1" />
+        </div>
+        <div>
+          <label for="filtroRuta">Ruta ID</label>
+          <input id="filtroRuta" name="ruta_id" type="number" min="1" placeholder="Ej. 1" />
+        </div>
+        <div>
+          <label for="filtroEstado">Estado</label>
+          <select id="filtroEstado" name="estado">
+            <option value="">Todos</option>
+            <option value="programado">Programado</option>
+            <option value="en_transito">En tránsito</option>
+            <option value="retrasado">Retrasado</option>
+            <option value="finalizado">Finalizado</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div>
+          <label for="filtroFecha">Fecha de salida</label>
+          <input id="filtroFecha" name="fecha" type="date" />
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn-small btn-primary">Buscar</button>
+          <button id="limpiarFiltros" type="button" class="btn-small btn-ghost">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="table-wrapper" aria-label="Listado de viajes">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Conductor</th>
+            <th>Vehículo</th>
+            <th>Ruta</th>
+            <th>Salida</th>
+            <th>Llegada estimada</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="viajesBody">
+          <tr><td colspan="8" class="empty">Cargando viajes…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/viajes.js"></script>
+</body>
+</html>

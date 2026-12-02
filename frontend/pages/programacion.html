@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiTrans Express | Programación</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="module-programacion">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">LT</span>
+      <span>LogiTrans Express</span>
+      <nav class="topnav" aria-label="Navegación principal">
+        <a href="dashboard.html">Panel</a>
+        <a href="conductores.html">Conductores</a>
+        <a href="vehiculos.html">Vehículos</a>
+        <a href="rutas.html">Rutas</a>
+        <a href="programacion.html" class="active">Programación</a>
+        <a href="viajes.html">Viajes</a>
+      </nav>
+    </div>
+    <div class="topbar-user">
+      <span id="userName">—</span>
+      <button id="logoutBtn" type="button" class="btn-ghost">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Programación de viajes</h1>
+        <p class="muted">Asignación de conductor, vehículo y ruta para cada salida.</p>
+      </div>
+      <div class="filter-actions">
+        <a class="btn-small btn-ghost" href="viajes.html">Ver viajes</a>
+        <button id="nuevoBtn" type="button" class="btn-small btn-primary">+ Nueva programación</button>
+      </div>
+    </div>
+
+    <p id="pageMessage" class="message" role="status" aria-live="polite"></p>
+
+    <section class="card" aria-labelledby="filtrosTitulo">
+      <h2 id="filtrosTitulo">Buscar programaciones</h2>
+      <form id="filtrosForm" class="filter-bar" novalidate>
+        <div>
+          <label for="filtroConductor">Conductor ID</label>
+          <input id="filtroConductor" name="conductor_id" type="number" min="1" placeholder="Ej. 1" />
+        </div>
+        <div>
+          <label for="filtroVehiculo">Vehículo ID</label>
+          <input id="filtroVehiculo" name="vehiculo_id" type="number" min="1" placeholder="Ej. 1" />
+        </div>
+        <div>
+          <label for="filtroRuta">Ruta ID</label>
+          <input id="filtroRuta" name="ruta_id" type="number" min="1" placeholder="Ej. 1" />
+        </div>
+        <div>
+          <label for="filtroEstado">Estado</label>
+          <select id="filtroEstado" name="estado">
+            <option value="">Todos</option>
+            <option value="programado">Programado</option>
+            <option value="en_transito">En tránsito</option>
+            <option value="retrasado">Retrasado</option>
+            <option value="finalizado">Finalizado</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div>
+          <label for="filtroFecha">Fecha de salida</label>
+          <input id="filtroFecha" name="fecha" type="date" />
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn-small btn-primary">Buscar</button>
+          <button id="limpiarFiltros" type="button" class="btn-small btn-ghost">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="table-wrapper" aria-label="Listado de programaciones">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Conductor</th>
+            <th>Vehículo</th>
+            <th>Ruta</th>
+            <th>Salida</th>
+            <th>Llegada estimada</th>
+            <th>Estado</th>
+            <th>Observaciones</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="programacionesBody">
+          <tr><td colspan="9" class="empty">Cargando programaciones…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="formPanel" class="card form-panel" hidden aria-labelledby="formTitulo">
+      <h2 id="formTitulo">Nueva programación</h2>
+      <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+      <p class="muted">Solo se muestran conductores y vehículos disponibles. El backend vuelve a validar la disponibilidad y el solapamiento.</p>
+
+      <form id="programacionForm" novalidate>
+        <input id="programacionId" type="hidden" />
+
+        <div class="form-grid">
+          <div>
+            <label for="conductor_id">Conductor</label>
+            <select id="conductor_id" name="conductor_id" required>
+              <option value="">Seleccione…</option>
+            </select>
+            <span id="conductorInfo" class="cell-note"></span>
+          </div>
+          <div>
+            <label for="vehiculo_id">Vehículo</label>
+            <select id="vehiculo_id" name="vehiculo_id" required>
+              <option value="">Seleccione…</option>
+            </select>
+            <span id="vehiculoInfo" class="cell-note"></span>
+          </div>
+          <div>
+            <label for="ruta_id">Ruta</label>
+            <select id="ruta_id" name="ruta_id" required>
+              <option value="">Seleccione…</option>
+            </select>
+            <span id="rutaInfo" class="cell-note"></span>
+          </div>
+          <div>
+            <label for="fecha_salida">Fecha de salida</label>
+            <input id="fecha_salida" name="fecha_salida" type="date" required />
+          </div>
+          <div>
+            <label for="hora_salida">Hora de salida</label>
+            <input id="hora_salida" name="hora_salida" type="time" required />
+          </div>
+          <div>
+            <label for="fecha_estimada_llegada">Fecha estimada de llegada</label>
+            <input id="fecha_estimada_llegada" name="fecha_estimada_llegada" type="date" required />
+          </div>
+          <div class="campo-completo">
+            <label for="observaciones">Observaciones (opcional)</label>
+            <textarea id="observaciones" name="observaciones" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="guardarBtn" type="submit" class="btn-small btn-primary">Guardar programación</button>
+          <button id="cancelarBtn" type="button" class="btn-small btn-ghost">Cancelar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/programacion.js"></script>
+</body>
+</html>

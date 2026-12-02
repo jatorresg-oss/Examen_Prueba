@@ -1,0 +1,114 @@
+### ms-viajes · Viajes y seguimiento - pruebas manuales
+
+@auth = http://127.0.0.1:8001
+@host = http://127.0.0.1:8005
+
+### Obtener token (ms-auth)
+# @name login
+POST {{auth}}/login
+Content-Type: application/json
+
+{
+  "usuario": "admin",
+  "password": "admin123"
+}
+
+@token = {{login.response.body.token}}
+
+### Estado del servicio (público)
+GET {{host}}/health
+
+### Listado de viajes programados (requiere token)
+GET {{host}}/viajes
+Authorization: Bearer {{token}}
+
+### Viajes filtrados (los 5 filtros son opcionales)
+GET {{host}}/viajes?estado=programado&fecha=2026-11-20
+Authorization: Bearer {{token}}
+
+### Detalle de un viaje (404 si no existe)
+GET {{host}}/viajes/1
+Authorization: Bearer {{token}}
+
+### Historial del viaje (Día 13): programación + novedades en orden cronológico
+GET {{host}}/viajes/2/historial
+Authorization: Bearer {{token}}
+
+### Historial de un viaje sin novedades -> "seguimientos": []
+GET {{host}}/viajes/1/historial
+Authorization: Bearer {{token}}
+
+### Historial inexistente -> 404
+GET {{host}}/viajes/999/historial
+Authorization: Bearer {{token}}
+
+### Iniciar viaje (programado o retrasado -> en_transito; el body es opcional)
+POST {{host}}/viajes/1/iniciar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### Cambiar estado (transiciones válidas; 409 si no corresponde)
+PATCH {{host}}/viajes/1/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "estado": "retrasado"
+}
+
+### Registrar novedad (201: inserta seguimiento y actualiza el estado)
+POST {{host}}/viajes/1/novedades
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "novedad": "Retraso por bloqueo en la vía",
+  "estado": "retrasado"
+}
+
+### Novedad sin novedad -> 422
+POST {{host}}/viajes/1/novedades
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "novedad": ""
+}
+
+### Finalizar viaje (solo si fue iniciado; el body es opcional)
+POST {{host}}/viajes/1/finalizar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### Finalizar dos veces -> 409
+POST {{host}}/viajes/1/finalizar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### Iniciar un viaje cancelado -> 409
+POST {{host}}/viajes/999/iniciar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### Listado de seguimientos (requiere token)
+GET {{host}}/seguimientos
+Authorization: Bearer {{token}}
+
+### Seguimientos filtrados por programación y estado
+GET {{host}}/seguimientos?programacion_viaje_id=2&estado=en_transito
+Authorization: Bearer {{token}}
+
+### Seguimientos filtrados por fecha
+GET {{host}}/seguimientos?fecha=2026-11-19
+Authorization: Bearer {{token}}
+
+### Sin token -> 401
+GET {{host}}/seguimientos

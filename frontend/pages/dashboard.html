@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiTrans Express | Panel</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="module-panel">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">LT</span>
+      <span>LogiTrans Express</span>
+      <nav class="topnav" aria-label="Navegación principal">
+        <a href="dashboard.html" class="active">Panel</a>
+        <a href="conductores.html">Conductores</a>
+        <a href="vehiculos.html">Vehículos</a>
+        <a href="rutas.html">Rutas</a>
+        <a href="programacion.html">Programación</a>
+        <a href="viajes.html">Viajes</a>
+      </nav>
+    </div>
+    <div class="topbar-user">
+      <span id="userName">—</span>
+      <button id="logoutBtn" type="button" class="btn-ghost">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Panel operativo</h1>
+        <p id="welcome" class="muted"></p>
+      </div>
+      <div class="filter-actions">
+        <button id="refreshBtn" type="button" class="btn-small btn-ghost">Actualizar</button>
+        <a class="btn-small btn-primary" href="programacion.html">+ Programar viaje</a>
+      </div>
+    </div>
+
+    <p id="pageMessage" class="message" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="resumenTitulo">
+      <div class="section-header">
+        <h2 id="resumenTitulo">Resumen operativo</h2>
+        <span id="lastUpdated" class="muted text-small">Cargando datos…</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card info">
+          <span class="stat-label">Conductores</span>
+          <span id="statConductores" class="stat-value">—</span>
+          <span id="statConductoresDetalle" class="stat-detail">Consultando ms-conductores…</span>
+        </article>
+        <article class="stat-card success">
+          <span class="stat-label">Vehículos</span>
+          <span id="statVehiculos" class="stat-value">—</span>
+          <span id="statVehiculosDetalle" class="stat-detail">Consultando ms-vehiculos…</span>
+        </article>
+        <article class="stat-card info">
+          <span class="stat-label">Rutas</span>
+          <span id="statRutas" class="stat-value">—</span>
+          <span id="statRutasDetalle" class="stat-detail">Consultando ms-rutas…</span>
+        </article>
+        <article class="stat-card warning">
+          <span class="stat-label">Viajes activos</span>
+          <span id="statViajesActivos" class="stat-value">—</span>
+          <span id="statViajesDetalle" class="stat-detail">Consultando ms-viajes…</span>
+        </article>
+        <article class="stat-card success">
+          <span class="stat-label">Novedades</span>
+          <span id="statNovedades" class="stat-value">—</span>
+          <span id="statNovedadesDetalle" class="stat-detail">Consultando seguimientos…</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="salidasTitulo">
+      <div class="section-header section-header-card">
+        <div>
+          <h2 id="salidasTitulo">Salidas activas</h2>
+          <p class="muted text-small">Programadas, en tránsito o retrasadas. Abre el detalle para iniciar, registrar novedades o finalizar.</p>
+        </div>
+        <a class="link" href="viajes.html">Ver todos los viajes →</a>
+      </div>
+
+      <div class="table-wrapper" aria-label="Salidas activas">
+        <table>
+          <thead>
+            <tr>
+              <th>Viaje</th>
+              <th>Ruta</th>
+              <th>Conductor</th>
+              <th>Vehículo</th>
+              <th>Salida</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="salidasBody">
+            <tr><td colspan="7" class="empty">Cargando viajes…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="modulosTitulo">
+      <div class="section-header">
+        <h2 id="modulosTitulo">Módulos</h2>
+      </div>
+
+      <div class="grid" id="modules">
+        <a class="card card-link" href="conductores.html">
+          <h2>Conductores</h2>
+          <p class="muted">Registro de conductores, licencias y disponibilidad.</p>
+          <span id="modConductores" class="badge pending">Cargando…</span>
+        </a>
+        <a class="card card-link" href="vehiculos.html">
+          <h2>Vehículos</h2>
+          <p class="muted">Flota, capacidad de carga y estados.</p>
+          <span id="modVehiculos" class="badge pending">Cargando…</span>
+        </a>
+        <a class="card card-link" href="rutas.html">
+          <h2>Rutas</h2>
+          <p class="muted">Ciudades, distancias y tiempos estimados.</p>
+          <span id="modRutas" class="badge pending">Cargando…</span>
+        </a>
+        <a class="card card-link" href="programacion.html">
+          <h2>Programación</h2>
+          <p class="muted">Asignación de conductor, vehículo y ruta.</p>
+          <span id="modProgramacion" class="badge pending">Cargando…</span>
+        </a>
+        <a class="card card-link" href="viajes.html">
+          <h2>Viajes</h2>
+          <p class="muted">Estados, novedades y seguimiento operativo.</p>
+          <span id="modViajes" class="badge pending">Cargando…</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

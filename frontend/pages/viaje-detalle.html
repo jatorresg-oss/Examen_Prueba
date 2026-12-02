@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiTrans Express | Detalle de viaje</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="module-viajes">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">LT</span>
+      <span>LogiTrans Express</span>
+      <nav class="topnav" aria-label="Navegación principal">
+        <a href="dashboard.html">Panel</a>
+        <a href="conductores.html">Conductores</a>
+        <a href="vehiculos.html">Vehículos</a>
+        <a href="rutas.html">Rutas</a>
+        <a href="programacion.html">Programación</a>
+        <a href="viajes.html" class="active">Viajes</a>
+      </nav>
+    </div>
+    <div class="topbar-user">
+      <span id="userName">—</span>
+      <button id="logoutBtn" type="button" class="btn-ghost">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 id="detalleTitulo">Detalle de viaje</h1>
+        <p class="muted">Estado actual, operaciones y cronología de novedades.</p>
+      </div>
+      <div class="filter-actions">
+        <a class="btn-small btn-ghost" href="viajes.html">← Volver a viajes</a>
+      </div>
+    </div>
+
+    <p id="pageMessage" class="message" role="status" aria-live="polite"></p>
+
+    <section class="card" aria-labelledby="datosTitulo">
+      <h2 id="datosTitulo">Datos de la programación</h2>
+      <div id="detalleGrid" class="detail-grid">
+        <p class="detalle-item"><span class="detalle-label">Conductor</span><span id="detalleConductor" class="detalle-valor">—</span></p>
+        <p class="detalle-item"><span class="detalle-label">Vehículo</span><span id="detalleVehiculo" class="detalle-valor">—</span></p>
+        <p class="detalle-item"><span class="detalle-label">Ruta</span><span id="detalleRuta" class="detalle-valor">—</span></p>
+        <p class="detalle-item"><span class="detalle-label">Salida</span><span id="detalleSalida" class="detalle-valor">—</span></p>
+        <p class="detalle-item"><span class="detalle-label">Llegada estimada</span><span id="detalleLlegada" class="detalle-valor">—</span></p>
+        <p class="detalle-item"><span class="detalle-label">Estado</span><span id="detalleEstado" class="detalle-valor">—</span></p>
+        <p class="detalle-item detalle-completo"><span class="detalle-label">Observaciones</span><span id="detalleObservaciones" class="detalle-valor">—</span></p>
+      </div>
+    </section>
+
+    <section id="accionesPanel" class="card" aria-labelledby="accionesTitulo" hidden>
+      <h2 id="accionesTitulo">Acciones del viaje</h2>
+      <div class="actions-row">
+        <button id="iniciarBtn" type="button" class="btn-small btn-primary" hidden>Iniciar viaje</button>
+        <button id="finalizarBtn" type="button" class="btn-small btn-primary" hidden>Finalizar viaje</button>
+        <button id="cancelarBtn" type="button" class="btn-small btn-danger" hidden>Cancelar viaje</button>
+      </div>
+      <form id="cambioEstadoForm" class="filter-bar" novalidate>
+        <div>
+          <label for="cambioEstado">Cambiar estado</label>
+          <select id="cambioEstado" name="estado" class="select-estado">
+            <option value="">Seleccione…</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn-small btn-ghost">Aplicar estado</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="novedadPanel" class="card" aria-labelledby="novedadesTitulo" hidden>
+      <h2 id="novedadesTitulo">Registrar novedad</h2>
+      <p class="muted">La novedad queda en el historial. Opcionalmente cambia el estado del viaje.</p>
+      <form id="novedadForm" novalidate>
+        <label for="novedad">Novedad (máximo 1000 caracteres)</label>
+        <textarea id="novedad" name="novedad" rows="3" maxlength="1000" required></textarea>
+        <label for="novedadEstado">Estado tras la novedad</label>
+        <select id="novedadEstado" name="estado" class="select-estado">
+          <option value="">Conservar el estado actual</option>
+        </select>
+        <div class="form-actions">
+          <button type="submit" class="btn-small btn-primary">Guardar novedad</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="historialTitulo">
+      <h2 id="historialTitulo">Historial del viaje (<span id="historialCount">0</span>)</h2>
+      <p class="muted">Fecha, hora, estado y novedad de cada registro de seguimiento.</p>
+      <div class="table-wrapper" aria-label="Historial de seguimiento">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Estado</th>
+              <th>Novedad</th>
+            </tr>
+          </thead>
+          <tbody id="historialBody">
+            <tr><td colspan="4" class="empty">Cargando historial…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/viaje-detalle.js"></script>
+</body>
+</html>

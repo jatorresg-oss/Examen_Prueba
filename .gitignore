@@ -1,0 +1,18 @@
+# Dependencias: no se entregan
+vendor/
+vendor/**/
+
+# Configuración local
+.env
+
+# Solo se entrega composer.json
+composer.lock
+
+# Editor
+.vscode/
+.idea/
+
+# Temporales
+*.log
+.DS_Store
+Thumbs.db
