@@ -18,7 +18,7 @@ class UsuariosRepository
             return $this->json($response, $rows);
         } catch (QueryException $ex) {
             return $this->json($response, [
-                'message' => 'No fue posible consultar la base de datos logitrans.',
+                'message' => 'No se pudo conectar con MySQL. Verifica que el servidor esté iniciado en el puerto 3306 y que la base logitrans exista.',
                 'error' => $ex->getMessage(),
             ], 500);
         }

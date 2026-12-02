@@ -52,6 +52,8 @@ frontend-logistica/
 │  ├─ health-check.ps1           Verifica /health
 │  ├─ smoke-test.ps1             Regresión end-to-end de la API
 │  └─ import-db.ps1              Importa db/logitrans.sql
+├─ instalar.bat                  Inicio rápido: instala dependencias (Windows)
+├─ iniciar.bat                   Inicio rápido: levanta el sistema (Windows)
 └─ README.md
 ```
 
@@ -69,9 +71,28 @@ Middlewares / global`). Comparten únicamente la base de datos `logitrans`.
 
 Los scripts detectan PHP, Composer y MySQL automáticamente (PATH, XAMPP en
 `C:\`, `D:\`, `E:\`, etc.). Si usas rutas distintas, define
-`LOGITRANS_PHP_BIN`, `LOGITRANS_COMPOSER` y/o `LOGITRANS_MYSQL_BIN`.
+`LOGITRANS_PHP_BIN`, `LOGITRANS_COMPOSER`, `LOGITRANS_MYSQL_BIN` y/o
+`LOGITRANS_MYSQLD_BIN`.
 
 ## Puesta en marcha
+
+### Inicio rápido en Windows (doble clic)
+
+Si acabas de descargar el repositorio:
+
+1. **MySQL**: si el puerto 3306 no está escuchando, los scripts intentan
+   arrancar `mysqld` de XAMPP por su cuenta (verás una ventana
+   `LogiTrans MySQL`; no la cierres mientras uses la página). También puedes
+   iniciarlo desde el panel de XAMPP.
+2. Doble clic en **`instalar.bat`**: detecta PHP y Composer, crea el `.env` de
+   cada servicio, instala `vendor/` en los 5 microservicios y ofrece importar la
+   base `logitrans` (arranca MySQL si hace falta).
+3. Doble clic en **`iniciar.bat`**: comprueba MySQL, avisa si algún puerto ya
+   está ocupado, abre una ventana por servicio (8001–8005) y el frontend
+   (5501), y lanza el navegador en `http://127.0.0.1:5501`.
+
+Ambos archivos detectan PHP y Composer en el PATH o en XAMPP (`C:`, `D:`, `E:`)
+y respetan `LOGITRANS_PHP_BIN` y `LOGITRANS_COMPOSER` si están definidos.
 
 ### 1. Base de datos
 
@@ -106,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File scripts\smoke-test.ps1
 ```
 
 Recorre login → conductores → vehículos → rutas → programación → viajes →
-seguimiento → logout (30 comprobaciones, incluidos duplicados `409`, datos
+seguimiento → logout (38 comprobaciones, incluidos duplicados `409`, datos
 inválidos `422` y `401` sin token).
 
 ### Arranque manual (una terminal por servicio)

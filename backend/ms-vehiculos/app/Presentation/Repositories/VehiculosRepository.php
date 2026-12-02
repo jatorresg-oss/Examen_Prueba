@@ -138,7 +138,7 @@ class VehiculosRepository
                 [
                     'message' => $duplicado
                         ? 'La placa ya está registrada.'
-                        : 'No fue posible consultar la base de datos logitrans.',
+                        : 'No se pudo conectar con MySQL. Verifica que el servidor esté iniciado en el puerto 3306 y que la base logitrans exista.',
                 ],
                 $duplicado ? 409 : 500
             );

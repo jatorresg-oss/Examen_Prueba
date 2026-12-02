@@ -114,7 +114,7 @@ class RutasRepository
                 [
                     'message' => $duplicado
                         ? 'Ya existe una ruta con ese origen y destino.'
-                        : 'No fue posible consultar la base de datos logitrans.',
+                        : 'No se pudo conectar con MySQL. Verifica que el servidor esté iniciado en el puerto 3306 y que la base logitrans exista.',
                 ],
                 $duplicado ? 409 : 500
             );
